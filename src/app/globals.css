@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --green-deep: #0f3d1a;
+  --green-mid: #1e6b2a;
+  --green-fresh: #2ea02e;
+  --green-light: #7dd07d;
+  --green-pale: #d7f2d7;
+
+  --soil-dark: #3d2814;
+  --soil-mid: #885a30;
+  --soil-warm: #c08e5c;
+  --soil-pale: #f2e6d9;
+
+  --cream: #fefcf7;
+  --white: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #6b7280;
+
+  --alert-red: #dc2626;
+  --alert-orange: #ea580c;
+  --alert-amber: #d97706;
+  --success: #16a34a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Organic background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(46,160,46,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(125,208,125,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(192,142,92,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Price badge animations */
+@keyframes priceDropPulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 0 12px rgba(220, 38, 38, 0);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes leafFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(3deg); }
+  66% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes countDown {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 283; }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmerGreen {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.5s ease forwards;
+}
+
+.animate-fade-scale {
+  animation: fadeInScale 0.4s ease forwards;
+}
+
+.price-drop-badge {
+  animation: priceDropPulse 2s ease-in-out infinite;
+}
+
+.leaf-float {
+  animation: leafFloat 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--green-pale);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green-light);
+  border-radius: 3px;
+}
+
+/* Organic card style */
+.card-organic {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(125, 208, 125, 0.2);
+  box-shadow: 
+    0 4px 24px rgba(46, 160, 46, 0.06),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-organic:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 32px rgba(46, 160, 46, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Green shimmer button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-fresh));
+  color: white;
+  border: none;
+  border-radius: 100px;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  background-size: 200% 100%;
+  animation: shimmerGreen 2.5s linear infinite;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(46, 160, 46, 0.35);
+}
+
+/* Expiry urgency colors */
+.urgency-critical { color: var(--alert-red); }
+.urgency-high { color: var(--alert-orange); }
+.urgency-medium { color: var(--alert-amber); }
+.urgency-low { color: var(--success); }
+
+.bg-urgency-critical { background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.3); }
+.bg-urgency-high { background: rgba(234, 88, 12, 0.1); border-color: rgba(234, 88, 12, 0.3); }
+.bg-urgency-medium { background: rgba(217, 119, 6, 0.1); border-color: rgba(217, 119, 6, 0.3); }
+.bg-urgency-low { background: rgba(22, 163, 74, 0.1); border-color: rgba(22, 163, 74, 0.3); }
+
+/* Noise texture overlay */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Ticker tape */
+.ticker-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  display: inline-block;
+  animation: ticker 25s linear infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Chart tooltip custom */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: white !important;
+  border: 1px solid rgba(125, 208, 125, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+  font-family: var(--font-body) !important;
+}
